@@ -1,0 +1,33 @@
+Crea l'entity Utente.
+Dovrà estendere BaseEntity.
+
+Gli attributi saranno:
+nome;
+cognome;
+dataNascita;
+sesso;
+email;
+password;
+ruolo;
+stato;
+dataRegistrazione;
+
+Il ruolo sarà in un enum Ruolo:
+CLIENTE
+ISTRUTTORE
+AMMINISTRATORE
+
+Lo stato sarà in un enum StatoCliente:
+ATTIVO
+IN_SCADENZA
+SCADUTO
+SOSPESO
+
+Implementa l'autenticazione dell'applicazione utilizzando Spring Security e JWT.
+
+L'email servirà per l'accesso e sarà univoca.
+
+Se non è chiaro qualcosa chiedi ed eventualmente suggerisci miglioramenti.
+
+
+

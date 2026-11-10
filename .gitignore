@@ -1,0 +1,40 @@
+HELP.md
+target/
+calisteo.db
+calisteo.db-shm
+calisteo.db-wal
+data/calisteo2.db
+data/calisteo2.db-shm
+data/calisteo2.db-wal
+data/calisteo2.db-journal
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/

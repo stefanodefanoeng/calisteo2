@@ -1,0 +1,22 @@
+Crea una classe astratta BaseEntity annotata con @MappedSuperclass.
+
+La classe dovrà essere ereditata da tutte le entity del progetto.
+
+Aggiungi i seguenti campi:
+
+- Long id
+- LocalDateTime createdAt
+- Long createdBy
+- LocalDateTime updatedAt
+- Long updatedBy
+- Boolean archived
+- LocalDateTime archivedAt
+- Long archivedBy
+
+Requisiti:
+- utilizzare Jakarta Persistence
+- non utilizzare lombok
+- id con @Id e @GeneratedValue(strategy = GenerationType.IDENTITY)
+- archived inizializzato a false
+- non implementare ancora callback JPA (@PrePersist e @PreUpdate)
+- non aggiungere costruttori, service o repository
