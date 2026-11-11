@@ -1,0 +1,63 @@
+<a class="skip-link" href="#main">{{ p.t('skip') }}</a>
+<header class="site-header" (keydown.escape)="menuOpen.set(false)">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" [attr.aria-label]="p.t('homeLabel')">
+      <svg viewBox="0 0 42 42" aria-hidden="true">
+        <path d="M7 31 21 7l14 24M13 21h16M7 35h28" />
+      </svg>
+      CALISTEO<span class="brand-dot">.</span>
+    </a>
+    <nav id="main-nav" [class.open]="menuOpen()" [attr.aria-label]="p.t('mainNavigation')">
+      <a routerLink="/" fragment="metodo">{{ p.t('method') }}</a>
+      <a routerLink="/" fragment="percorsi">{{ p.t('paths') }}</a>
+      @if (auth.user()) {
+        <a [routerLink]="auth.landing()">{{ p.t('area') }}</a>
+        <button class="nav-link" (click)="auth.logout()">{{ p.t('logout') }}</button>
+      } @else {
+        <a routerLink="/login">{{ p.t('login') }}</a>
+        <a class="button small" routerLink="/registrazione"
+          >{{ p.t('register') }} <span aria-hidden="true">↗</span></a
+        >
+      }
+    </nav>
+    <div class="header-tools">
+      <button
+        class="icon-button"
+        (click)="p.toggleTheme()"
+        [attr.aria-label]="p.t(p.dark() ? 'day' : 'night')"
+        [attr.aria-pressed]="p.dark()"
+      >
+        <span aria-hidden="true">{{ p.dark() ? '☀' : '☾' }}</span>
+      </button>
+      <button
+        class="icon-button language"
+        (click)="p.toggleLanguage()"
+        [attr.aria-label]="p.t('language')"
+      >
+        {{ p.language() === 'it' ? 'EN' : 'IT' }}
+      </button>
+      <button
+        class="icon-button mobile-menu"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-label]="p.t('menu')"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="main-nav"
+      >
+        <span aria-hidden="true">{{ menuOpen() ? '×' : '☰' }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+@if (p.storageUnavailable()) {
+  <div class="notice container" role="status">{{ p.t('storageError') }}</div>
+}
+<main id="main" tabindex="-1"><router-outlet /></main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a class="brand" routerLink="/">CALISTEO<span class="brand-dot">.</span></a>
+      <p>{{ p.t('footer') }}</p>
+    </div>
+    <p class="fine-print">{{ p.t('provisional') }}</p>
+  </div>
+</footer>
