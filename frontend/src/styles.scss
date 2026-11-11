@@ -1,73 +1,61 @@
 @use 'sass:color';
 
 :root {
-  --accent: #a53d08;
-  --accent-bright: #f8873f;
-  --accent-soft: #ffecdc;
-  --bar-start: #fff8f1;
-  --bar-end: #fbdcc4;
+  --accent: #802c04;
+  --accent-bright: #e77b38;
+  --accent-soft: #f1d2b8;
+  --bar-color: #ffa500;
   --ink: #20231f;
-  --muted: #596159;
-  --surface: #fffefa;
-  --background: #faf8f3;
-  --line: #dedfd5;
+  --muted: #4a5049;
+  --surface: #fdfdfd;
+  --background: #f8f8f8;
+  --line: #7c7468;
   --error: #a32121;
   --error-bg: #fff0ef;
   --hero-ink: #20231f;
   color-scheme: light;
 }
 :root[data-role='CLIENTE'] {
-  --accent: #246235;
-  --accent-bright: #84bd67;
-  --accent-soft: #e5f1df;
-  --bar-start: #f2f8ed;
-  --bar-end: #cce2bd;
+  --accent: #1f542d;
+  --accent-bright: #73a85a;
+  --accent-soft: #d0e3c5;
+  --bar-color: #54ff31;
 }
 :root[data-role='ISTRUTTORE'] {
-  --accent: #7b5700;
-  --accent-bright: #dbb934;
-  --accent-soft: #fff3c9;
-  --bar-start: #fffaf0;
-  --bar-end: #f3e19a;
+  --accent: #654600;
+  --accent-bright: #c4a12d;
+  --accent-soft: #efdea6;
+  --bar-color: #fff85b;
 }
 :root[data-role='AMMINISTRATORE'] {
-  --accent: #a72c32;
-  --accent-bright: #e77774;
-  --accent-soft: #ffe8e5;
-  --bar-start: #fff3f1;
-  --bar-end: #f5cdca;
+  --accent: #822027;
+  --accent-bright: #d26562;
+  --accent-soft: #efd0ca;
+  --bar-color: #ff4242;
 }
 :root[data-theme='dark'] {
-  --ink: #f3f2e9;
-  --muted: #b7bdb5;
-  --surface: #222620;
-  --background: #141813;
-  --line: #41483c;
-  --accent: #ffad79;
-  --accent-soft: #3b291e;
-  --bar-start: #211e19;
-  --bar-end: #4a2d1c;
+  --ink: #f7f3e9;
+  --muted: #c9cbc1;
+  --surface: #191919;
+  --background: #111111;
+  --line: #9da196;
+  --accent: #ffc49f;
+  --accent-soft: #543b2c;
   --error: #ffb1ab;
   --error-bg: #402626;
   color-scheme: dark;
 }
 :root[data-theme='dark'][data-role='CLIENTE'] {
-  --accent: #a4da87;
-  --accent-soft: #253521;
-  --bar-start: #1b251a;
-  --bar-end: #304829;
+  --accent: #bdeca8;
+  --accent-soft: #364a30;
 }
 :root[data-theme='dark'][data-role='ISTRUTTORE'] {
-  --accent: #efd267;
-  --accent-soft: #39331c;
-  --bar-start: #252319;
-  --bar-end: #494020;
+  --accent: #f8df90;
+  --accent-soft: #504526;
 }
 :root[data-theme='dark'][data-role='AMMINISTRATORE'] {
-  --accent: #ffa6a1;
-  --accent-soft: #3c2325;
-  --bar-start: #291c1e;
-  --bar-end: #51292b;
+  --accent: #ffc2bc;
+  --accent-soft: #583435;
 }
 * {
   box-sizing: border-box;
@@ -78,7 +66,7 @@ html {
 }
 body {
   margin: 0;
-  background: linear-gradient(125deg, var(--accent-soft), transparent 55%), var(--background);
+  background: var(--background);
   color: var(--ink);
   font-family: 'Segoe UI', Arial, sans-serif;
   line-height: 1.65;
@@ -222,8 +210,8 @@ p {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: linear-gradient(110deg, var(--bar-start), var(--bar-end));
-  border-bottom: 1px solid var(--line);
+  background: var(--bar-color);
+  border-bottom: 1px solid #151515;
 }
 .header-inner {
   max-width: 1440px;
@@ -291,6 +279,61 @@ nav a:not(.button):hover,
 .icon-button.language {
   font-size: 0.72rem;
   font-weight: 800;
+}
+.site-header .brand,
+.site-footer .brand,
+.site-header nav,
+.site-header .nav-link,
+.site-footer p,
+.site-header .brand-dot,
+.site-footer .brand-dot {
+  color: #151515;
+}
+.site-header .brand svg {
+  stroke: #151515;
+}
+.site-header nav a:not(.button):hover,
+.site-header .nav-link:hover {
+  color: #151515;
+  text-decoration: underline;
+}
+.site-header .button {
+  background: #151515;
+  color: #fff;
+  border-color: #151515;
+}
+.site-header .icon-button {
+  background: #fff;
+  color: #151515;
+  border-color: #151515;
+}
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #151515;
+}
+.function-nav {
+  display: block;
+  margin: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.function-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.function-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
+}
+.function-nav a:hover,
+.function-nav a.active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
 }
 .mobile-menu {
   display: none;
@@ -432,7 +475,7 @@ nav a:not(.button):hover,
   font-size: 0.95rem;
 }
 .paths-section {
-  background: linear-gradient(130deg, var(--bar-start), var(--accent-soft));
+  background: var(--background);
   border-block: 1px solid var(--line);
 }
 .path-card {
@@ -482,8 +525,8 @@ nav a:not(.button):hover,
   margin-top: 20px;
 }
 .site-footer {
-  background: linear-gradient(100deg, var(--bar-start), var(--bar-end));
-  border-top: 1px solid var(--line);
+  background: var(--bar-color);
+  border-top: 1px solid #151515;
   padding: 40px 0;
 }
 .footer-inner {
@@ -493,6 +536,7 @@ nav a:not(.button):hover,
   gap: 50px;
 }
 .footer-inner p {
+  color: #151515;
   font-size: 0.8rem;
   margin-bottom: 0;
 }
@@ -648,7 +692,7 @@ small {
   font-size: 2rem;
 }
 .welcome-panel {
-  background: linear-gradient(130deg, var(--bar-start), var(--accent-soft));
+  background: var(--surface);
 }
 .welcome-panel h2 {
   margin-top: 50px;
@@ -727,13 +771,19 @@ dd {
     right: 0;
     padding: 25px;
     border-bottom: 1px solid var(--line);
-    background: var(--bar-start);
+    background: var(--bar-color);
   }
   nav.open {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 22px;
+  }
+  nav.function-nav {
+    display: block;
+    position: static;
+    padding: 0;
+    background: var(--surface);
   }
   .hero {
     grid-template-columns: 1fr;

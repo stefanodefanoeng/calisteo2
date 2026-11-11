@@ -27,14 +27,14 @@ describe('Home', () => {
     expect(element.querySelector('.hero-art img')?.getAttribute('src')).toBe('pull-up.jpg');
   });
 
-  it('links authenticated users to their area', async () => {
+  it('does not duplicate the profile link for authenticated users', async () => {
     TestBed.overrideProvider(Auth, {
       useValue: { user: signal({ ruolo: 'CLIENTE' }), landing: signal('/area/cliente') },
     });
     const fixture = TestBed.createComponent(Home);
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
-    expect(element.querySelector('a[href="/area/cliente"]')?.textContent).toContain('La tua area');
+    expect(element.querySelector('a[href="/area/cliente"]')).toBeNull();
     expect(element.querySelector('a[href="/registrazione"]')).toBeNull();
   });
 });

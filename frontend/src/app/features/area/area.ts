@@ -39,7 +39,7 @@ import { Preferences } from '../../core/preferences';
             </p>
           </article>
           <article class="panel">
-            <h2>{{ p.t('account') }}</h2>
+            <h2>{{ p.t('profile') }}</h2>
             <dl>
               <div>
                 <dt>{{ p.t('nome') }}</dt>

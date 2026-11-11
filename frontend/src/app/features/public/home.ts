@@ -14,11 +14,13 @@ import { Preferences } from '../../core/preferences';
           {{ p.t('heroFirst') }}<br /><span>{{ p.t('heroSecond') }}</span>
         </h1>
         <p class="lead">{{ p.t('heroText') }}</p>
-        <div class="actions">
-          <a class="button" [routerLink]="auth.user() ? auth.landing() : '/registrazione'"
-            >{{ p.t(auth.user() ? 'area' : 'start') }} <span aria-hidden="true">↗</span></a
-          >
-        </div>
+        @if (!auth.user()) {
+          <div class="actions">
+            <a class="button" routerLink="/registrazione"
+              >{{ p.t('start') }} <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        }
         <p class="hero-note">{{ p.t('heroNote') }}</p>
       </div>
       <div class="hero-art" aria-hidden="true">

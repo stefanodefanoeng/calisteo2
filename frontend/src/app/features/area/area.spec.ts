@@ -38,6 +38,9 @@ describe('Area', () => {
     const element: HTMLElement = fixture.nativeElement;
     expect(element.querySelector('.welcome-panel h2')?.textContent?.trim()).toBe(title);
     expect(element.querySelector('.welcome-panel p')?.textContent?.trim()).toBeTruthy();
+    expect(element.querySelector('.dashboard-grid article:last-child h2')?.textContent?.trim()).toBe(
+      'Profilo',
+    );
     const values = Array.from(element.querySelectorAll('dd'), (item) => item.textContent?.trim());
     expect(values).toEqual([
       'Ada Rossi',

@@ -9,7 +9,6 @@
     </a>
     <nav id="main-nav" [class.open]="menuOpen()" [attr.aria-label]="p.t('mainNavigation')">
       @if (auth.user()) {
-        <a [routerLink]="auth.landing()">{{ p.t('area') }}</a>
         <button class="nav-link" (click)="auth.logout()">{{ p.t('logout') }}</button>
       } @else {
         <a routerLink="/login">{{ p.t('login') }}</a>
@@ -46,6 +45,19 @@
     </div>
   </div>
 </header>
+@if (auth.user()) {
+  <nav class="function-nav" [attr.aria-label]="p.t('functionsNavigation')">
+    <div class="container function-nav-inner">
+      <a
+        [routerLink]="auth.landing()"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        >{{ p.t('profile') }}</a
+      >
+    </div>
+  </nav>
+}
 @if (p.storageUnavailable()) {
   <div class="notice container" role="status">{{ p.t('storageError') }}</div>
 }
