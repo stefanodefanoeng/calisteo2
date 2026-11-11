@@ -8,8 +8,6 @@
       CALISTEO<span class="brand-dot">.</span>
     </a>
     <nav id="main-nav" [class.open]="menuOpen()" [attr.aria-label]="p.t('mainNavigation')">
-      <a routerLink="/" fragment="metodo">{{ p.t('method') }}</a>
-      <a routerLink="/" fragment="percorsi">{{ p.t('paths') }}</a>
       @if (auth.user()) {
         <a [routerLink]="auth.landing()">{{ p.t('area') }}</a>
         <button class="nav-link" (click)="auth.logout()">{{ p.t('logout') }}</button>

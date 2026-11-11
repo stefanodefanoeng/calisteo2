@@ -3,6 +3,8 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { App } from './app';
 import { Preferences } from './core/preferences';
+import { Auth } from './core/auth/auth';
+import { signal } from '@angular/core';
 
 describe('App', () => {
   beforeEach(() => {
@@ -36,5 +38,30 @@ describe('App', () => {
     expect(localStorage.getItem('calisteo.language')).toBe('en');
     expect(localStorage.getItem('calisteo.theme')).toBe('dark');
     expect(localStorage.length).toBe(2);
+  });
+
+  it('keeps guest navigation without links to removed sections', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+    expect(nav.querySelector('a[href="/login"]')?.textContent).toContain('Accedi');
+    expect(nav.querySelector('a[href="/registrazione"]')?.textContent).toContain('Unisciti a noi');
+    expect(nav.querySelector('a[href*="#metodo"], a[href*="#percorsi"]')).toBeNull();
+  });
+
+  it('keeps authenticated navigation', async () => {
+    TestBed.overrideProvider(Auth, {
+      useValue: {
+        user: signal({ ruolo: 'CLIENTE' }),
+        landing: signal('/area/cliente'),
+        logout: () => {},
+      },
+    });
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const nav: HTMLElement = fixture.nativeElement.querySelector('nav');
+    expect(nav.querySelector('a[href="/area/cliente"]')?.textContent).toContain('La tua area');
+    expect(nav.querySelector('button')?.textContent).toContain('Esci');
+    expect(nav.querySelector('a[href="/login"]')).toBeNull();
   });
 });

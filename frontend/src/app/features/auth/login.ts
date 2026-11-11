@@ -11,6 +11,7 @@ import { ApiFeedback } from '../../shared/ui/api-feedback';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, ApiFeedback],
+  host: { class: 'login-page' },
   template: `
     <section class="auth-section container">
       <div class="auth-intro">

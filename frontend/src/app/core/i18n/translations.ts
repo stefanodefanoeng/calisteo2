@@ -17,7 +17,6 @@ export const italian = {
   artSecond: 'IN ALTO.',
   groupTag: 'CORPO LIBERO / INSIEME',
   personalTag: 'I TUOI OBIETTIVI / IL TUO RITMO',
-  closingTag: 'COSTRUIAMO FORZA.',
   description:
     'Calisteo: calisthenics, allenamento a corpo libero e percorsi personalizzati. Costruisci forza, controllo e consapevolezza.',
   visitor: 'Visitatore',
@@ -60,8 +59,6 @@ export const italian = {
   personalText:
     'Un percorso costruito attorno a obiettivi e livello di partenza. Per dare una direzione chiara a ogni allenamento.',
   future: 'Calendari, prenotazioni e schede online saranno disponibili in una fase successiva.',
-  closing: 'La tua prossima conquista inizia qui.',
-  closingText: 'Entra nella comunità Calisteo e comincia a costruire il tuo percorso.',
   footer: 'Forza consapevole. Ambizione condivisa.',
   provisional: 'Sito in sviluppo. Nome e contenuti di presentazione sono provvisori.',
   welcome: 'Bentornato.',
@@ -146,7 +143,6 @@ export const english: Record<TranslationKey, string> = {
   artSecond: 'ABOVE.',
   groupTag: 'BODYWEIGHT / TOGETHER',
   personalTag: 'YOUR GOALS / YOUR PACE',
-  closingTag: 'LET’S BUILD STRENGTH.',
   description:
     'Calisteo: calisthenics, bodyweight training and personalised paths. Build strength, control and awareness.',
   visitor: 'Visitor',
@@ -187,8 +183,6 @@ export const english: Record<TranslationKey, string> = {
   personalText:
     'A path built around your goals and starting level. Give every workout a clear direction.',
   future: 'Online schedules, bookings and training plans will be available in a later phase.',
-  closing: 'Your next achievement starts here.',
-  closingText: 'Join the Calisteo community and start building your journey.',
   footer: 'Mindful strength. Shared ambition.',
   provisional: 'Site under development. The name and presentation content are provisional.',
   welcome: 'Welcome back.',

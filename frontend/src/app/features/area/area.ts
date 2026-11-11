@@ -3,6 +3,7 @@ import { Auth } from '../../core/auth/auth';
 import { Preferences } from '../../core/preferences';
 
 @Component({
+  host: { class: 'area-page' },
   template: `
     @if (auth.user(); as user) {
       <section class="section container dashboard">

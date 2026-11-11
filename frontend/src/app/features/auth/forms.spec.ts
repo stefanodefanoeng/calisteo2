@@ -19,6 +19,23 @@ describe('Authentication forms', () => {
     TestBed.inject(HttpTestingController).expectNone('/api/auth/login');
     expect(fixture.componentInstance.form.touched).toBe(true);
   });
+  it('retains the login content, validation messages and password visibility control', async () => {
+    const fixture = TestBed.createComponent(Login);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.classList.contains('login-page')).toBe(true);
+    expect(element.querySelector('.auth-intro .lead')?.textContent).toContain('pull-up');
+    expect(element.querySelector('a[href="/registrazione"]')).not.toBeNull();
+    fixture.componentInstance.submit();
+    await fixture.whenStable();
+    expect(element.querySelector('#email-error')?.textContent).toContain('email');
+    expect(element.querySelector('#password-error')?.textContent).toContain('campo');
+    const password = element.querySelector<HTMLInputElement>('#password')!;
+    expect(password.type).toBe('password');
+    element.querySelector<HTMLButtonElement>('.reveal')!.click();
+    await fixture.whenStable();
+    expect(password.type).toBe('text');
+  });
   it('keeps blocked-account error in the form and prevents duplicate submissions', () => {
     const fixture = TestBed.createComponent(Login);
     const login = fixture.componentInstance;
@@ -49,6 +66,29 @@ describe('Authentication forms', () => {
     expect(form.controls.nome.invalid).toBe(true);
     expect(form.controls.dataNascita.invalid).toBe(true);
     expect(form.hasError('mismatch')).toBe(true);
+  });
+  it('retains the registration fields, feedback and login link', async () => {
+    const fixture = TestBed.createComponent(Register);
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.classList.contains('register-page')).toBe(true);
+    for (const id of ['nome', 'cognome', 'dataNascita', 'sesso', 'email', 'password', 'confirmPassword']) {
+      expect(element.querySelector(`#${id}`)).not.toBeNull();
+    }
+    expect(element.querySelector('#password-hint')?.textContent?.trim()).toBeTruthy();
+    expect(element.querySelector('a[href="/login"]')).not.toBeNull();
+    fixture.componentInstance.submit();
+    await fixture.whenStable();
+    expect(element.querySelector('#nome-error')?.textContent?.trim()).toBeTruthy();
+    expect(element.querySelector('#password-error')?.textContent?.trim()).toBeTruthy();
+    const password = element.querySelector<HTMLInputElement>('#password')!;
+    expect(password.type).toBe('password');
+    expect(password.getAttribute('aria-describedby')).toContain('password-hint');
+    expect(element.querySelector('.reveal')?.getAttribute('aria-label')).toBe('Mostra password');
+    element.querySelector<HTMLButtonElement>('.reveal')!.click();
+    await fixture.whenStable();
+    expect(password.type).toBe('text');
+    expect(element.querySelector('.reveal')?.getAttribute('aria-label')).toBe('Nascondi password');
   });
   it('posts the registration contract without confirmation, role or status', () => {
     const fixture = TestBed.createComponent(Register);

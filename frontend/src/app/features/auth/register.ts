@@ -34,6 +34,7 @@ const notBlank: ValidatorFn = (control) =>
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, ApiFeedback],
+  host: { class: 'register-page' },
   template: `
     <section class="auth-section container">
       <div class="auth-intro">
@@ -120,55 +121,62 @@ const notBlank: ValidatorFn = (control) =>
               }
             </span>
           </div>
-          <div class="field">
-            <label for="password">{{ p.t('password') }}</label>
-            <div class="password-input">
+          <div class="register-passwords">
+            <div class="field">
+              <label for="password">{{ p.t('password') }}</label>
+              <div class="password-input">
+                <input
+                  id="password"
+                  [type]="showPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  autocomplete="new-password"
+                  maxlength="72"
+                  [attr.aria-invalid]="invalid('password')"
+                  aria-describedby="password-hint password-error"
+                />
+                <button
+                  type="button"
+                  class="reveal"
+                  (click)="showPassword.set(!showPassword())"
+                  [attr.aria-label]="p.t(showPassword() ? 'hide' : 'show')"
+                  [attr.aria-pressed]="showPassword()"
+                >
+                  <span>{{ p.t(showPassword() ? 'hide' : 'show') }}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <span id="password-error" class="field-error">
+                @if (invalid('password')) {
+                  {{ p.t('passwordLength') }}
+                }
+              </span>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">{{ p.t('confirmPassword') }}</label>
               <input
-                id="password"
-                [type]="showPassword() ? 'text' : 'password'"
-                formControlName="password"
+                id="confirmPassword"
+                type="password"
+                formControlName="confirmPassword"
                 autocomplete="new-password"
                 maxlength="72"
-                [attr.aria-invalid]="invalid('password')"
-                aria-describedby="password-hint password-error"
+                [attr.aria-invalid]="
+                  form.controls.confirmPassword.touched &&
+                  (form.hasError('mismatch') || invalid('confirmPassword'))
+                "
+                aria-describedby="confirm-error"
               />
-              <button
-                type="button"
-                class="reveal"
-                (click)="showPassword.set(!showPassword())"
-                [attr.aria-pressed]="showPassword()"
-              >
-                {{ p.t(showPassword() ? 'hide' : 'show') }}
-              </button>
+              <span id="confirm-error" class="field-error">
+                @if (form.controls.confirmPassword.touched && form.hasError('mismatch')) {
+                  {{ p.t('mismatch') }}
+                } @else if (invalid('confirmPassword')) {
+                  {{ p.t('required') }}
+                }
+              </span>
             </div>
             <small id="password-hint">{{ p.t('passwordHint') }}</small>
-            <span id="password-error" class="field-error">
-              @if (invalid('password')) {
-                {{ p.t('passwordLength') }}
-              }
-            </span>
-          </div>
-          <div class="field">
-            <label for="confirmPassword">{{ p.t('confirmPassword') }}</label>
-            <input
-              id="confirmPassword"
-              type="password"
-              formControlName="confirmPassword"
-              autocomplete="new-password"
-              maxlength="72"
-              [attr.aria-invalid]="
-                form.controls.confirmPassword.touched &&
-                (form.hasError('mismatch') || invalid('confirmPassword'))
-              "
-              aria-describedby="confirm-error"
-            />
-            <span id="confirm-error" class="field-error">
-              @if (form.controls.confirmPassword.touched && form.hasError('mismatch')) {
-                {{ p.t('mismatch') }}
-              } @else if (invalid('confirmPassword')) {
-                {{ p.t('required') }}
-              }
-            </span>
           </div>
           <button type="submit" class="button full" [disabled]="busy()">
             {{ p.t(busy() ? 'sending' : 'submitRegister') }} <span aria-hidden="true">↗</span>
