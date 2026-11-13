@@ -338,15 +338,34 @@ nav a:not(.button):hover,
 .clienti-section {
   padding-block: 20px;
 }
-.clienti-section h1 {
+.clienti-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.clienti-heading h1 {
   font-size: clamp(2rem, 3vw, 3rem);
-  margin-bottom: 16px;
+  margin: 0;
+}
+.clienti-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  margin-left: auto;
 }
 .clienti-filters {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) auto;
   align-items: end;
   gap: 12px;
+  margin-top: 12px;
+}
+.clienti-filters[hidden] {
+  display: none;
 }
 .clienti-filters .button {
   min-height: 49px;

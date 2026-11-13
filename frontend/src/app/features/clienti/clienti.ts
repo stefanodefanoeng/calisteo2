@@ -13,8 +13,24 @@ import { ClientiPage, ClientiQuery, ClientiService } from './clienti.service';
   host: { class: 'clienti-page' },
   template: `
     <section class="container clienti-section">
-      <h1>{{ p.t('clients') }}</h1>
-      <form class="clienti-filters" [formGroup]="form" (ngSubmit)="cerca()">
+      <div class="clienti-heading">
+        <h1>{{ p.t('clients') }}</h1>
+        <div class="clienti-filter-controls">
+          <button #filterToggle type="button" class="clienti-page-button"
+            [attr.aria-expanded]="filtersOpen()" aria-controls="client-filters"
+            (click)="toggleFilters()">
+            {{ p.t(filtersOpen() ? 'hideFilters' : 'showFilters') }}
+          </button>
+          @if (filtersApplied()) {
+            <span>{{ p.t('activeFilters') }}</span>
+            <button type="button" class="clienti-page-button" (click)="azzeraFiltri(); filterToggle.focus()">
+              {{ p.t('clearFilters') }}
+            </button>
+          }
+        </div>
+      </div>
+      <form id="client-filters" class="clienti-filters" [hidden]="!filtersOpen()"
+        [formGroup]="form" (ngSubmit)="cerca()">
         <div>
           <label for="client-search">{{ p.t('clientSearch') }}</label>
           <input id="client-search" type="search" formControlName="ricerca" maxlength="100" />
@@ -68,7 +84,7 @@ export class Clienti {
   readonly p = inject(Preferences);
   private readonly service = inject(ClientiService);
   private readonly destroyRef = inject(DestroyRef);
-  readonly stati: StatoCliente[] = ['ATTIVO', 'IN_SCADENZA', 'SCADUTO', 'SOSPESO'];
+  readonly stati: StatoCliente[] = ['DA_ATTIVARE', 'ATTIVO', 'IN_SCADENZA', 'SCADUTO', 'SOSPESO'];
   readonly form = inject(FormBuilder).nonNullable.group({
     ricerca: '',
     stato: ['' as StatoCliente | ''],
@@ -76,6 +92,8 @@ export class Clienti {
   readonly loading = signal(false);
   readonly failure = signal<ApiFailure | null>(null);
   readonly page = signal<ClientiPage | null>(null);
+  readonly filtersOpen = signal(false);
+  readonly filtersApplied = signal(false);
   private readonly query = new BehaviorSubject<ClientiQuery>({ pagina: 0, ricerca: '', stato: '' });
 
   constructor() {
@@ -93,9 +111,21 @@ export class Clienti {
     });
   }
 
+  toggleFilters(): void {
+    this.filtersOpen.update(open => !open);
+  }
+
   cerca(): void {
     const values = this.form.getRawValue();
-    this.query.next({ pagina: 0, ricerca: values.ricerca.trim(), stato: values.stato });
+    const ricerca = values.ricerca.trim();
+    this.filtersApplied.set(!!ricerca || !!values.stato);
+    this.query.next({ pagina: 0, ricerca, stato: values.stato });
+  }
+
+  azzeraFiltri(): void {
+    this.form.reset({ ricerca: '', stato: '' });
+    this.filtersApplied.set(false);
+    this.query.next({ pagina: 0, ricerca: '', stato: '' });
   }
 
   cambiaPagina(offset: number): void {

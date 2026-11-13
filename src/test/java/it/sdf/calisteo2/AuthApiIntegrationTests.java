@@ -11,6 +11,7 @@ import it.sdf.calisteo2.entity.enums.Sesso;
 import it.sdf.calisteo2.entity.enums.StatoCliente;
 import it.sdf.calisteo2.repository.UtenteRepository;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
@@ -108,12 +109,45 @@ class AuthApiIntegrationTests {
     }
 
     @Test
+    void registrationNormalizesNamesBeforeReturningAndPersistingThem() {
+        String[][] casi = {
+            {"  mArIa   tErEsA ", "della chiesa", "Maria Teresa", "Della Chiesa"},
+            {"d'AMICO", "anna-maria", "D'Amico", "Anna-Maria"}
+        };
+
+        for (String[] caso : casi) {
+            String email = newEmail();
+            RegistrazioneRequest request = new RegistrazioneRequest(
+                    caso[0],
+                    caso[1],
+                    LocalDate.now().minusYears(25),
+                    Sesso.FEMMINA,
+                    email,
+                    PASSWORD);
+
+            ResponseEntity<UtenteResponse> registration = restTemplate.postForEntity(
+                    "/api/auth/register", request, UtenteResponse.class);
+
+            assertThat(registration.getStatusCode()).isEqualTo(HttpStatus.CREATED);
+            assertThat(registration.getBody()).isNotNull();
+            assertThat(registration.getBody().nome()).isEqualTo(caso[2]);
+            assertThat(registration.getBody().cognome()).isEqualTo(caso[3]);
+
+            Utente persisted = utenteRepository.findByEmailIgnoreCase(email).orElseThrow();
+            assertThat(persisted.getNome()).isEqualTo(caso[2]);
+            assertThat(persisted.getCognome()).isEqualTo(caso[3]);
+        }
+    }
+
+    @Test
     void registrationAndLoginIssueTokenAndProtectOtherRoutes() {
         String email = newEmail();
         RegistrazioneRequest request = registrationRequest(email);
 
+        LocalDateTime beforeRegistration = LocalDateTime.now().minusSeconds(1);
         ResponseEntity<UtenteResponse> registration = restTemplate.postForEntity(
                 "/api/auth/register", request, UtenteResponse.class);
+        LocalDateTime afterRegistration = LocalDateTime.now().plusSeconds(1);
 
         assertThat(registration.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         assertThat(registration.getBody()).isNotNull();
@@ -124,6 +158,10 @@ class AuthApiIntegrationTests {
 
         Utente utente = utenteRepository.findByEmailIgnoreCase(email).orElseThrow();
         assertThat(utente.getStato()).isEqualTo(StatoCliente.DA_ATTIVARE);
+        assertThat(utente.getCreatedAt()).isNotNull()
+                .isBetween(beforeRegistration, afterRegistration)
+                .isEqualTo(utente.getDataRegistrazione());
+        assertThat(utente.getCreatedBy()).isNull();
         assertThat(passwordEncoder.matches(PASSWORD, utente.getPassword())).isTrue();
 
         ResponseEntity<String> pendingLogin = restTemplate.postForEntity(

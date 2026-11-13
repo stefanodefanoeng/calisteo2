@@ -61,15 +61,17 @@ public class AuthService {
         }
 
         Utente utente = new Utente();
-        utente.setNome(request.nome().trim());
-        utente.setCognome(request.cognome().trim());
+        utente.setNome(normalizzaNome(request.nome()));
+        utente.setCognome(normalizzaNome(request.cognome()));
         utente.setDataNascita(request.dataNascita());
         utente.setSesso(request.sesso());
         utente.setEmail(email);
         utente.setPassword(passwordEncoder.encode(request.password()));
         utente.setRuolo(Ruolo.CLIENTE);
         utente.setStato(StatoCliente.DA_ATTIVARE);
-        utente.setDataRegistrazione(LocalDateTime.now());
+        LocalDateTime createdAt = LocalDateTime.now();
+        utente.setDataRegistrazione(createdAt);
+        utente.setCreatedAt(createdAt);
 
         try {
             return toResponse(utenteRepository.saveAndFlush(utente));
@@ -119,6 +121,35 @@ public class AuthService {
 
     private String normalizzaEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String normalizzaNome(String valore) {
+        String minuscolo = valore.toLowerCase(Locale.ROOT);
+        StringBuilder risultato = new StringBuilder(minuscolo.length());
+        boolean maiuscolaProssimoCarattere = true;
+        boolean spazioInAttesa = false;
+
+        for (int indice = 0; indice < minuscolo.length();) {
+            int carattere = minuscolo.codePointAt(indice);
+            indice += Character.charCount(carattere);
+
+            if (Character.isWhitespace(carattere)) {
+                spazioInAttesa = risultato.length() > 0;
+                continue;
+            }
+
+            if (spazioInAttesa) {
+                risultato.append(' ');
+                maiuscolaProssimoCarattere = true;
+                spazioInAttesa = false;
+            }
+
+            risultato.appendCodePoint(
+                    maiuscolaProssimoCarattere ? Character.toUpperCase(carattere) : carattere);
+            maiuscolaProssimoCarattere = carattere == '\'' || carattere == '’' || carattere == '-';
+        }
+
+        return risultato.toString();
     }
 
     private UtenteResponse toResponse(Utente utente) {
