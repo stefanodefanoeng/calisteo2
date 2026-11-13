@@ -1,5 +1,5 @@
 export type Ruolo = 'CLIENTE' | 'ISTRUTTORE' | 'AMMINISTRATORE';
-export type StatoCliente = 'ATTIVO' | 'IN_SCADENZA' | 'SCADUTO' | 'SOSPESO';
+export type StatoCliente = 'DA_ATTIVARE' | 'ATTIVO' | 'IN_SCADENZA' | 'SCADUTO' | 'SOSPESO';
 export type Sesso = 'MASCHIO' | 'FEMMINA' | 'ALTRO';
 
 export interface Utente {

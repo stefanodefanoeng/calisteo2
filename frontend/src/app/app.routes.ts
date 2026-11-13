@@ -20,6 +20,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/area/area').then((m) => m.Area),
   })),
   {
+    path: 'area/amministratore/clienti',
+    canActivate: [authGuard],
+    data: { role: 'AMMINISTRATORE' },
+    loadComponent: () => import('./features/clienti/clienti').then((m) => m.Clienti),
+  },
+  {
     path: '**',
     loadComponent: () => import('./features/public/not-found').then((m) => m.NotFound),
   },

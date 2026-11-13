@@ -16,7 +16,25 @@ describe('Localized API errors', () => {
       expect(italian[message]).toBeTruthy();
     });
   }
+  it('does not describe registration authorization failures as bad credentials', () => {
+    expect(apiFailure(new HttpErrorResponse({ status: 401 }), 'registration').message).toBe(
+      'registrationError',
+    );
+    expect(apiFailure(new HttpErrorResponse({ status: 401 }), 'login').message).toBe(
+      'credentialsError',
+    );
+  });
   it('maps blocked states and preserves unknown 403 as a generic localized denial', () => {
+    expect(
+      apiFailure(
+        new HttpErrorResponse({
+          status: 403,
+          error: {
+            detail: "L'account è in attesa di attivazione. Contatta la palestra per ricevere assistenza.",
+          },
+        }),
+      ).message,
+    ).toBe('pendingActivationError');
     expect(
       apiFailure(
         new HttpErrorResponse({

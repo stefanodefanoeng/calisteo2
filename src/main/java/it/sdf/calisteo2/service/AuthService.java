@@ -68,7 +68,7 @@ public class AuthService {
         utente.setEmail(email);
         utente.setPassword(passwordEncoder.encode(request.password()));
         utente.setRuolo(Ruolo.CLIENTE);
-        utente.setStato(StatoCliente.ATTIVO);
+        utente.setStato(StatoCliente.DA_ATTIVARE);
         utente.setDataRegistrazione(LocalDateTime.now());
 
         try {
@@ -87,6 +87,10 @@ public class AuthService {
         Utente utente = utenteRepository.findByEmailIgnoreCase(email)
                 .orElseThrow(() -> new IllegalStateException("Utente autenticato non trovato."));
 
+        if (utente.getStato() == StatoCliente.DA_ATTIVARE) {
+            throw new AccountStatoNonAbilitatoException(
+                    "L'account è in attesa di attivazione. Contatta la palestra per ricevere assistenza.");
+        }
         if (utente.getStato() == StatoCliente.SCADUTO) {
             throw new AccountStatoNonAbilitatoException("L'account è scaduto. Contatta la palestra per rinnovare l'iscrizione.");
         }

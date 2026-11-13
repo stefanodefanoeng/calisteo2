@@ -1,7 +1,7 @@
 # Calisteo frontend
 
-Applicazione Angular standalone indipendente dal backend Spring Boot. Nessun file backend e'
-stato modificato. Angular 22.2, TypeScript strict, signals, Reactive Forms e REST HttpClient.
+Applicazione Angular standalone indipendente dal backend Spring Boot.
+Angular 22.2, TypeScript strict, signals, Reactive Forms e REST HttpClient.
 
 ## Requisiti e avvio
 
@@ -52,6 +52,7 @@ avviare Spring Boot separatamente per verificare login e registrazione end-to-en
 - `src/app/features/public`: presentazione e pagina non trovata.
 - `src/app/features/auth`: login e registrazione.
 - `src/app/features/area`: pagina iniziale specifica per ruolo.
+- `src/app/features/clienti`: elenco clienti dell'amministratore.
 - `src/app/shared/ui`: feedback condiviso dei form.
 - `src/styles.scss`: layout, design token, quattro palette e modalita' notte.
 
@@ -65,7 +66,8 @@ avviare Spring Boot separatamente per verificare login e registrazione end-to-en
   o a URL esterni. Le guard non sostituiscono le autorizzazioni backend.
 - ATTIVO/IN_SCADENZA accedono; SCADUTO/SOSPESO vedono i messaggi del login tradotti.
 - I dati dell'area personale derivano dalla risposta del login, non da endpoint
-  profilo inesistenti. Non sono disponibili gestione corsi, schede, utenti o prenotazioni.
+  profilo inesistenti. L'amministratore puo' consultare i clienti; non sono disponibili
+  gestione corsi, schede, modifica utenti o prenotazioni.
 - Palette: anonimo arancione, cliente verde, istruttore giallo, amministratore rosso.
   La palette segue la sessione anche sulla home e torna anonima al logout/scadenza.
 - Controlli giorno/notte e IT/EN in alto a destra; localStorage conserva solo
@@ -74,6 +76,21 @@ avviare Spring Boot separatamente per verificare login e registrazione end-to-en
   tradotti. Messaggi backend noti mappati a chiavi locali, sconosciuti sostituiti da
   un errore localizzato. Nessun servizio di traduzione esterno.
 - Nome e testi pubblici sono provvisori: non vengono inventati contatti, prezzi o risultati.
+
+## API elenco clienti
+
+`GET /api/admin/clienti` richiede un JWT con ruolo `AMMINISTRATORE` e restituisce
+solo utenti `CLIENTE`, di qualsiasi stato. Parametri: `pagina` (da 0, default 0),
+`dimensione` (1-100, default 10), `ricerca` (facoltativa, massimo 100 caratteri,
+ricerca parziale letterale senza distinzione tra maiuscole e minuscole su nome,
+cognome o email) e `stato` (facoltativo: `ATTIVO`, `IN_SCADENZA`, `SCADUTO`,
+`SOSPESO`). L'interfaccia richiede 10 risultati per pagina.
+
+La risposta contiene `clienti` (ciascuno con `id`, `nome`, `cognome`, `email`,
+`stato`), `pagina`, `dimensione`, `totaleElementi` e `totalePagine`. L'ordinamento
+e' per cognome, nome e ID, usando l'ordinamento binario di SQLite. Parametri non
+validi restituiscono 400, una richiesta non autenticata 401 e un ruolo diverso
+dall'amministratore 403.
 
 ## Pubblicazione: stesso origin, servizi separati
 

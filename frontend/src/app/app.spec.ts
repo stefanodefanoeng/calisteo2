@@ -19,6 +19,7 @@ describe('App', () => {
         provideRouter([
           { path: '', component: TestPage },
           { path: 'area/:role', component: TestPage },
+          { path: 'area/amministratore/clienti', component: TestPage },
         ]),
         provideHttpClient(),
       ],
@@ -82,11 +83,19 @@ describe('App', () => {
     expect(nav.querySelector('button')?.textContent).toContain('Esci');
     expect(profile.getAttribute('href')).toBe(`/area/${path}`);
     expect(profile.textContent?.trim()).toBe('Profilo');
+    const clients: HTMLAnchorElement | null = fixture.nativeElement.querySelector('.function-nav a[href="/area/amministratore/clienti"]');
+    expect(!!clients).toBe(role === 'AMMINISTRATORE');
     expect(profile.getAttribute('aria-current')).toBeNull();
     await router.navigateByUrl(`/area/${path}`);
     await fixture.whenStable();
     expect(profile.getAttribute('aria-current')).toBe('page');
     expect(profile.classList.contains('active')).toBe(true);
+    if (clients) {
+      await router.navigateByUrl('/area/amministratore/clienti');
+      await fixture.whenStable();
+      expect(clients.getAttribute('aria-current')).toBe('page');
+      expect(profile.getAttribute('aria-current')).toBeNull();
+    }
     TestBed.inject(Preferences).toggleLanguage();
     await fixture.whenStable();
     expect(profile.textContent?.trim()).toBe('Profile');

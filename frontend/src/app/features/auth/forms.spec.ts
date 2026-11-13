@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { vi } from 'vitest';
 import { Login } from './login';
 import { Register } from './register';
 
@@ -109,5 +111,63 @@ describe('Authentication forms', () => {
     );
     request.flush({ detail: 'Duplicate' }, { status: 409, statusText: 'Conflict' });
     expect(register.failure()?.message).toBe('duplicateError');
+  });
+  it('redirects after successful registration with an activation-pending notice', () => {
+    const router = TestBed.inject(Router);
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const fixture = TestBed.createComponent(Register);
+    const register = fixture.componentInstance;
+    register.form.setValue({
+      nome: 'Ada',
+      cognome: 'Rossi',
+      dataNascita: '1990-01-15',
+      sesso: 'FEMMINA',
+      email: 'a@example.test',
+      password: '12345678',
+      confirmPassword: '12345678',
+    });
+
+    register.submit();
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/auth/register')
+      .flush({ id: 1 });
+
+    expect(navigate).toHaveBeenCalledWith(['/login'], { queryParams: { registered: '1' } });
+  });
+  it('shows the activation notice after successful registration', async () => {
+    TestBed.overrideProvider(ActivatedRoute, {
+      useValue: { snapshot: { queryParamMap: convertToParamMap({ registered: '1' }) } },
+    });
+    const fixture = TestBed.createComponent(Login);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.notice')?.textContent).toContain(
+      'Avvenuta registrazione. Il tuo account verrà attivato a breve.',
+    );
+  });
+  it('shows only the login error when login fails after registration', async () => {
+    TestBed.overrideProvider(ActivatedRoute, {
+      useValue: { snapshot: { queryParamMap: convertToParamMap({ registered: '1' }) } },
+    });
+    const fixture = TestBed.createComponent(Login);
+    const login = fixture.componentInstance;
+    login.form.setValue({ email: 'a@example.test', password: '12345678' });
+
+    login.submit();
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/auth/login')
+      .flush(
+        {
+          detail: "L'account è in attesa di attivazione. Contatta la palestra per ricevere assistenza.",
+        },
+        { status: 403, statusText: 'Forbidden' },
+      );
+    await fixture.whenStable();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector('.error-box')?.textContent).toContain(
+      'Account in attesa di attivazione. Potrai accedere dopo l’attivazione da parte della palestra.',
+    );
+    expect(element.querySelector('.notice')).toBeNull();
   });
 });

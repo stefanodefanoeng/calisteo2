@@ -118,13 +118,21 @@ class AuthApiIntegrationTests {
         assertThat(registration.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         assertThat(registration.getBody()).isNotNull();
         assertThat(registration.getBody().ruolo()).isEqualTo(it.sdf.calisteo2.entity.enums.Ruolo.CLIENTE);
-        assertThat(registration.getBody().stato()).isEqualTo(StatoCliente.ATTIVO);
+        assertThat(registration.getBody().stato()).isEqualTo(StatoCliente.DA_ATTIVARE);
         assertThat(registration.getBody().dataRegistrazione()).isNotNull();
         assertThat(registration.getBody().toString()).doesNotContain(PASSWORD);
 
         Utente utente = utenteRepository.findByEmailIgnoreCase(email).orElseThrow();
+        assertThat(utente.getStato()).isEqualTo(StatoCliente.DA_ATTIVARE);
         assertThat(passwordEncoder.matches(PASSWORD, utente.getPassword())).isTrue();
 
+        ResponseEntity<String> pendingLogin = restTemplate.postForEntity(
+                "/api/auth/login", new LoginRequest(email, PASSWORD), String.class);
+        assertThat(pendingLogin.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN);
+        assertThat(pendingLogin.getBody()).contains("attivazione");
+
+        utente.setStato(StatoCliente.ATTIVO);
+        utenteRepository.saveAndFlush(utente);
         ResponseEntity<AutenticazioneResponse> login = restTemplate.postForEntity(
                 "/api/auth/login", new LoginRequest(email.toUpperCase(Locale.ROOT), PASSWORD),
                 AutenticazioneResponse.class);

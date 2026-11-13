@@ -6,7 +6,7 @@ export interface ApiFailure {
   fields: string[];
 }
 
-export function apiFailure(error: unknown): ApiFailure {
+export function apiFailure(error: unknown, context: 'login' | 'registration' = 'login'): ApiFailure {
   if (!(error instanceof HttpErrorResponse)) return { message: 'serverError', fields: [] };
   const body: unknown = error.error;
   const detail =
@@ -22,11 +22,14 @@ export function apiFailure(error: unknown): ApiFailure {
       message = 'validationError';
       break;
     case 401:
-      message = 'credentialsError';
+      message = context === 'login' ? 'credentialsError' : 'registrationError';
       break;
     case 403:
       message =
-        detail === "L'account è scaduto. Contatta la palestra per rinnovare l'iscrizione."
+        detail ===
+        "L'account è in attesa di attivazione. Contatta la palestra per ricevere assistenza."
+          ? 'pendingActivationError'
+          : detail === "L'account è scaduto. Contatta la palestra per rinnovare l'iscrizione."
           ? 'expiredError'
           : detail === "L'account è sospeso. Contatta la palestra per ricevere assistenza."
             ? 'suspendedError'

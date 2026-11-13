@@ -335,6 +335,68 @@ nav a:not(.button):hover,
   border-bottom-color: var(--accent);
   color: var(--accent);
 }
+.clienti-section {
+  padding-block: 20px;
+}
+.clienti-section h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  margin-bottom: 16px;
+}
+.clienti-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+.clienti-filters .button {
+  min-height: 49px;
+  padding-block: 8px;
+}
+.clienti-total {
+  margin: 14px 0 8px;
+}
+.clienti-table-wrap {
+  overflow-x: auto;
+}
+.clienti-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+.clienti-table-wrap th,
+.clienti-table-wrap td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.clienti-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.clienti-page-button {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+@media (max-width: 800px) {
+  .clienti-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .clienti-filters > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .clienti-table-wrap table {
+    min-width: 550px;
+  }
+}
 .mobile-menu {
   display: none;
 }

@@ -55,6 +55,15 @@
         ariaCurrentWhenActive="page"
         >{{ p.t('profile') }}</a
       >
+      @if (auth.user()?.ruolo === 'AMMINISTRATORE') {
+        <a
+          routerLink="/area/amministratore/clienti"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          >{{ p.t('clients') }}</a
+        >
+      }
     </div>
   </nav>
 }

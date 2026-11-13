@@ -22,10 +22,10 @@ import { ApiFeedback } from '../../shared/ui/api-feedback';
       </div>
       <div class="panel auth-panel">
         <h2>{{ p.t('loginText') }}</h2>
-        @if (registered) {
+        @if (registered && !failure()) {
           <p class="notice" role="status">{{ p.t('registered') }}</p>
         }
-        @if (expired) {
+        @if (expired && !failure()) {
           <p class="notice" role="status">{{ p.t('expired') }}</p>
         }
         <app-api-feedback [failure]="failure()" />

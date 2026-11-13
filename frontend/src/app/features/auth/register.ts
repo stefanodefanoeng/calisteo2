@@ -237,7 +237,7 @@ export class Register {
         next: () => {
           void this.router.navigate(['/login'], { queryParams: { registered: '1' } });
         },
-        error: (error: unknown) => this.failure.set(apiFailure(error)),
+        error: (error: unknown) => this.failure.set(apiFailure(error, 'registration')),
       });
   }
 }
